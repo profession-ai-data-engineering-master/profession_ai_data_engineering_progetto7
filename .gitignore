@@ -25,6 +25,7 @@ htmlcov/
 # Jupyter
 .ipynb_checkpoints/
 .jupyter/
+.jupyter_ystore.db*
 
 # Modello serializzato (artefatto generato, non versionato)
 *.pkl
