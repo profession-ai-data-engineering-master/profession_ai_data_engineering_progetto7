@@ -30,7 +30,6 @@ from diabetes.features import (
     add_hdl_ratio,
     add_is_elder,
     add_is_hyperlipidemic,
-    drop_duplicates_transform,
     to_float64,
 )
 
@@ -49,16 +48,6 @@ def build_missing_values_handler() -> ColumnTransformer:
     )
 
 
-def build_duplicates_handler() -> Pipeline:
-    """2.1.2.2 — Rimozione delle righe duplicate."""
-    return Pipeline(
-        steps=[
-            ("FunctionTransformerDropDuplicates",
-             FunctionTransformer(drop_duplicates_transform, validate=False)),
-        ]
-    )
-
-
 def build_formats_handler() -> ColumnTransformer:
     """2.1.3 — Uniforma le colonne numeriche a ``float64``."""
     return ColumnTransformer(
@@ -74,11 +63,15 @@ def build_formats_handler() -> ColumnTransformer:
 
 
 def build_cleaning_pipeline() -> Pipeline:
-    """2.1 — Pipeline di pulizia: imputazione → duplicati → formati."""
+    """2.1 — Pipeline di pulizia: imputazione → formati.
+
+    La de-duplicazione NON è qui: rimuovere righe dentro un transformer
+    disallineerebbe X e y. Va fatta sui dati con
+    :func:`diabetes.data.drop_duplicate_rows`.
+    """
     return Pipeline(
         steps=[
             ("gestore_valori_mancanti_2_1_1", build_missing_values_handler()),
-            ("gestore_duplicati_2_1_2_2", build_duplicates_handler()),
             ("gestore_formati_2_1_3", build_formats_handler()),
         ]
     )

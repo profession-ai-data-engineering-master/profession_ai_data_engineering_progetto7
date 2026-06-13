@@ -56,8 +56,3 @@ def add_bp_bmi_ratio(X: pd.DataFrame) -> pd.DataFrame:
 def to_float64(X: pd.DataFrame) -> pd.DataFrame:
     """Converte tutte le colonne del DataFrame a ``float64``."""
     return X.astype("float64")
-
-
-def drop_duplicates_transform(X: pd.DataFrame) -> pd.DataFrame:
-    """Rimuove le righe duplicate dal DataFrame."""
-    return X.drop_duplicates()

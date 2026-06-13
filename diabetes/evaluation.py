@@ -11,21 +11,18 @@ _SCORING = {
 }
 
 
-def evaluate_model(model, X: pd.DataFrame, y: pd.Series, cv) -> None:
-    """Valuta un modello di regressione in cross-validation e mostra le metriche.
+def evaluate_model(model, X: pd.DataFrame, y: pd.Series, cv) -> pd.DataFrame:
+    """Valuta un modello di regressione in cross-validation.
 
     :param model: Modello/pipeline di regressione da valutare.
     :param X: Feature indipendenti.
     :param y: Variabile target.
     :param cv: Strategia di cross-validation (es. ``KFold``).
-
-    .. note::
-       Le colonne ``*_std`` delle metriche basate sull'errore risultano negate:
-       è un bug noto, tracciato nella issue #4. Qui la logica è estratta
-       fedelmente dal notebook (issue #2).
+    :returns: DataFrame indicizzato per metrica (R2, MSE, RMSE, MAE) con media e
+        deviazione standard su train e test. Le metriche di errore sono riportate
+        positive; le deviazioni standard restano positive.
+    :rtype: pandas.DataFrame
     """
-    from IPython.display import display
-
     cv_results = cross_validate(
         model, X, y,
         cv=cv,
@@ -33,25 +30,23 @@ def evaluate_model(model, X: pd.DataFrame, y: pd.Series, cv) -> None:
         return_train_score=True,
     )
 
-    records = []
-    for metric in _SCORING:
-        rec = {
+    records = [
+        {
             "metric": metric.upper(),
             "test_mean": cv_results[f"test_{metric}"].mean(),
             "test_std": cv_results[f"test_{metric}"].std(),
+            "train_mean": cv_results[f"train_{metric}"].mean(),
+            "train_std": cv_results[f"train_{metric}"].std(),
         }
-        rec.update(
-            train_mean=cv_results[f"train_{metric}"].mean(),
-            train_std=cv_results[f"train_{metric}"].std(),
-        )
-        records.append(rec)
+        for metric in _SCORING
+    ]
 
     df = pd.DataFrame.from_records(records).set_index("metric").round(4)
 
-    for m in ("mse", "rmse", "mae"):
-        idx = m.upper()
-        if idx in df.index:
-            df.loc[idx, ["test_mean", "train_mean"]] *= -1
-            df.loc[idx, ["test_std", "train_std"]] *= -1
+    # sklearn restituisce le metriche di errore come negative (neg_*): riporto
+    # positiva solo la MEDIA, NON la deviazione standard (che è sempre >= 0).
+    for m in ("MSE", "RMSE", "MAE"):
+        if m in df.index:
+            df.loc[m, ["test_mean", "train_mean"]] *= -1
 
-    display(df)
+    return df

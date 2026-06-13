@@ -5,14 +5,13 @@ di plotting, valutazione modelli e costruzione delle pipeline) vive qui; il note
 resta la narrazione che importa e orchestra questi componenti.
 """
 
-from diabetes.data import load_raw_dataset, split_features_target
+from diabetes.data import drop_duplicate_rows, load_raw_dataset, split_features_target
 from diabetes.evaluation import evaluate_model
 from diabetes.pipelines import (
     build_advanced_model,
     build_base_model,
     build_cleaning_pipeline,
     build_distribution_pipeline,
-    build_duplicates_handler,
     build_encoding_handler,
     build_encoding_pipeline,
     build_feature_engineering_pipeline,
@@ -31,9 +30,9 @@ __version__ = "0.1.0"
 __all__ = [
     "load_raw_dataset",
     "split_features_target",
+    "drop_duplicate_rows",
     "evaluate_model",
     "build_missing_values_handler",
-    "build_duplicates_handler",
     "build_formats_handler",
     "build_cleaning_pipeline",
     "build_encoding_handler",
