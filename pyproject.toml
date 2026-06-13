@@ -54,4 +54,8 @@ files = ["diabetes"]
 # --- Test -------------------------------------------------------------------
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "--cov=diabetes --cov-report=term-missing"
+addopts = "--cov=diabetes --cov-report=term-missing --cov-fail-under=90"
+filterwarnings = [
+    # Agg è non interattivo: plt.show() nei grafici emette un UserWarning innocuo.
+    "ignore:FigureCanvasAgg is non-interactive:UserWarning",
+]

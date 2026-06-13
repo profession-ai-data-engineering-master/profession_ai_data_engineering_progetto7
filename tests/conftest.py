@@ -1,9 +1,14 @@
 """Fixture condivise per la suite di test."""
 
-import pytest
-from sklearn import set_config
+import matplotlib
 
-from diabetes.data import load_raw_dataset, split_features_target
+# Backend headless: i test sui grafici non aprono finestre.
+matplotlib.use("Agg")
+
+import pytest  # noqa: E402
+from sklearn import set_config  # noqa: E402
+
+from diabetes.data import load_raw_dataset, split_features_target  # noqa: E402
 
 # Le pipeline producono feature basate sui nomi colonna: serve output pandas.
 set_config(transform_output="pandas")
