@@ -64,7 +64,7 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev,notebook]"
 
 # qualità: lint, type check, test con coverage
-ruff check diabetes tests
+ruff check .
 mypy
 pytest
 
