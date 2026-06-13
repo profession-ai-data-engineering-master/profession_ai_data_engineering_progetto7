@@ -73,7 +73,7 @@ def show_distribuzione(
     )
 
     plt.suptitle("Skewness Features")
-    plt.tight_layout(rect=[0, 0, 1, 0.96])
+    plt.tight_layout(rect=(0, 0, 1, 0.96))
     plt.show()
 
 
@@ -120,5 +120,5 @@ def show_correlazione_features_target(X: pd.DataFrame, y: pd.Series, n_cols: int
         fig.delaxes(axes[r][c])
 
     plt.suptitle("Correlazione Features vs Target", fontsize=12)
-    plt.tight_layout(rect=[0, 0, 1, 0.96])
+    plt.tight_layout(rect=(0, 0, 1, 0.96))
     plt.show()
