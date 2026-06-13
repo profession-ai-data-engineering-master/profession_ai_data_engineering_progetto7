@@ -1,9 +1,10 @@
 """Factory per le pipeline di preprocessing e per i modelli.
 
 Ogni funzione restituisce una pipeline/transformer scikit-learn nuova e non
-addestrata. I **nomi degli step** dei ``ColumnTransformer`` sono mantenuti identici
-a quelli originali del notebook: le feature derivate in :mod:`diabetes.features`
-dipendono dai nomi colonna "mangled" che ne derivano (robustezza tracciata in #3).
+addestrata. I ``ColumnTransformer`` usano ``verbose_feature_names_out=False``:
+non aggiungono il prefisso del nome dello step, quindi le colonne conservano i
+nomi base (``age``, ``bmi``, ``sex_1``...) e la feature engineering in
+:mod:`diabetes.features` non dipende dai nomi degli step (issue #3).
 
 Richiede ``set_config(transform_output="pandas")`` attivo nel chiamante, così che
 i transformer producano DataFrame con nomi colonna.
@@ -43,7 +44,8 @@ def build_missing_values_handler() -> ColumnTransformer:
              make_column_selector(dtype_include=np.number)),
             ("SimpleImputerMostFrequent", SimpleImputer(strategy="most_frequent"),
              make_column_selector(dtype_exclude=np.number)),
-        ]
+        ],
+        verbose_feature_names_out=False,
     )
 
 
@@ -66,7 +68,8 @@ def build_formats_handler() -> ColumnTransformer:
              make_column_selector(dtype_include=np.number)),
             ("CategoricalPassthrough", "passthrough",
              make_column_selector(dtype_exclude=np.number)),
-        ]
+        ],
+        verbose_feature_names_out=False,
     )
 
 
@@ -90,7 +93,8 @@ def build_encoding_handler() -> ColumnTransformer:
              make_column_selector(dtype_include=np.number)),
             ("CategoricalOneHotEncoder", OneHotEncoder(sparse_output=False),
              make_column_selector(dtype_exclude=np.number)),
-        ]
+        ],
+        verbose_feature_names_out=False,
     )
 
 
